@@ -4,7 +4,7 @@
 
 <!-- description: Iterating over collections and why traditional loops, such as `for` or `while`, may not be the best way of doing that -->
 
-Traditional loops, such as `for` or `while`, are too low-level for everyday tasks:
+Traditional loops, such as `for` or `while`, are too low-level for most everyday tasks:
 
 - they are verbose;
 - they are prone to off-by-one errors;
@@ -31,19 +31,24 @@ for (let i = 0; i < array.length; i++) {
 
 Most programmers learned to recognize `i = 0; i < array.length; i++` as a pattern: iteration over each element of a given array. It looks almost the same in most programming languages created since the middle of the 20th century. The tradition of using `i`, `j`, and `k` as loop index variables is about as old.
 
-This structure allows us to change the way we iterate over elements: for example, iterating elements from last to first, skipping every second element, and so on. However, with such power comes the risk of making mistakes. For example, all these loops look almost identical, but only the first one is correct:
+This structure allows us to change the way we iterate over elements: for example, iterating elements from last to first, or skipping every second element. However, with such power comes the risk of making mistakes. For example, all these loops look almost identical, but only the first two are correct:
 
-<!-- let array = [] -->
+<!-- let array = [1, 2, 3] -->
 
 ```js
-// WARNING: Only the first line is correct
+// WARNING: Only the first two examples are correct
 for (let i = 0; i < array.length; i++) {}
+for (let i = 0; i < array.length; ++i) {}
 for (let i = 1; i < array.length; i++) {}
 for (let i = 0; i <= array.length; i++) {}
-for (let i = 0; i < array.length; ++i) {}
 ```
 
-<!-- // Testing this would make the example much more verbose -->
+<!--
+expect($$1).toEqual([0, 1, 2])
+expect($$4).toEqual([0, 1, 2])
+expect($$2).toEqual([1, 2])
+expect($$3).toEqual([0, 1, 2, 3])
+-->
 
 Such errors are called [off-by-one errors](https://en.wikipedia.org/wiki/Off-by-one_error) because we’re either missing one array element or trying to access an element that’s just outside the array bounds.
 

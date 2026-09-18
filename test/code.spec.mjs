@@ -31,7 +31,12 @@ const IGNORE = [
   'cspell:enable'
 ];
 const SKIP_TAG = 'test-skip';
-const DEFAULT_HEADER = `let $1 = false, $2 = false, $3 = false, $4 = false, $5 = false;`;
+const DEFAULT_HEADER = [
+  // If statement introspection
+  'let $1 = false, $2 = false, $3 = false, $4 = false, $5 = false;',
+  // For statement introspection
+  'let $$1 = [], $$2 = [], $$3 = [], $$4 = [], $$5 = [];'
+].join('\n');
 
 function findLastIndex(
   array,
@@ -59,8 +64,22 @@ function unwrapHtmlComment(html) {
   return html.replace(/^<!--/, '').replace(/-->$/, '').trim();
 }
 
+function extractForLoopVariable(forClause) {
+  const declarator = forClause.match(
+    /(?:let|const|var)\s+(\w+)\s*=/
+  );
+  if (declarator) {
+    return declarator[1];
+  }
+
+  const assignment = forClause.match(/^\s*(\w+)\s*=/);
+  return assignment?.[1];
+}
+
 function preprocessCode(code) {
   let conditionIndex = 0;
+  let loopIndex = 0;
+
   return (
     code
       // Save results of conditions where the body only contains
@@ -84,6 +103,23 @@ function preprocessCode(code) {
             comment,
             footer
           ].join('');
+        }
+      )
+      // Record index values for empty for-loops:
+      // for (let i = 0; i < n; i++) {}
+      // →
+      // for (let i = 0; i < n; i++) { $$1.push(i); }
+      .replaceAll(
+        /for\s*\(([^)]+)\)\s*\{\s*\}/g,
+        (match, forClause) => {
+          const loopVariable =
+            extractForLoopVariable(forClause);
+          if (!loopVariable) {
+            return match;
+          }
+
+          loopIndex++;
+          return `for (${forClause}) { $$${loopIndex}.push(${loopVariable}); }`;
         }
       )
   );
