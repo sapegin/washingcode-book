@@ -120,9 +120,9 @@ for (let i = 0; i < characters.length; i++) {
 
 <!-- expect(kebabCharacters).toEqual(["bilbo-baggins", "gandalf", "gollum"]) -->
 
-I> The [`kebabCase()` method](https://lodash.com/docs#kebabCase) is from the Lodash library. We’ll use Lodash methods occasionally in this book, and we’ll always use the `_` namespace.
+I> The [`kebabCase()` method](https://lodash.com/docs#kebabCase) is from the Lodash library. We’ll use Lodash methods occasionally in this book, always using the `_` namespace.
 
-I> The _kebab-case_ is a popular naming convention where lowercase words are separated with a dash, for example, `chuck-norris`, or `bilbo-baggins`. It’s called kebab-case because it looks like several kebabs on a skewer. Other common conventions include _camelCase_, _PascalCase_, _snake_case_, and _SCREAMING_SNAKE_CASE_. I spell each name using the convention itself to make remembering them easier.
+I> The _kebab-case_ is a popular naming convention where lowercase words are separated with a dash, for example, `chuck-norris`, or `bilbo-baggins`. It’s called kebab-case because it looks like several kebabs on a skewer. Other common conventions include _camelCase_, _PascalCase_, _snake_case_, and _SCREAMING_SNAKE_CASE_. I spell each name in the book using the convention itself to make remembering them easier.
 
 Now, let’s use the `map()` array method instead of a `for` loop:
 
