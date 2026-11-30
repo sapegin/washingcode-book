@@ -4,7 +4,7 @@
 
 <!-- description: Iterating over collections and why traditional loops, such as `for` or `while`, may not be the best way of doing that -->
 
-Traditional loops, such as `for` or `while`, are too low-level for everyday tasks:
+Traditional loops, such as `for` or `while`, are too low-level for most everyday tasks:
 
 - they are verbose;
 - they are prone to off-by-one errors;
@@ -31,19 +31,24 @@ for (let i = 0; i < array.length; i++) {
 
 Most programmers learned to recognize `i = 0; i < array.length; i++` as a pattern: iteration over each element of a given array. It looks almost the same in most programming languages created since the middle of the 20th century. The tradition of using `i`, `j`, and `k` as loop index variables is about as old.
 
-This structure allows us to change the way we iterate over elements: for example, iterating elements from last to first, skipping every second element, and so on. However, with such power comes the risk of making mistakes. For example, all these loops look almost identical, but only the first one is correct:
+This structure allows us to change the way we iterate over elements: for example, iterating elements from last to first, or skipping every second element. However, with such power comes the risk of making mistakes. For example, all these loops look almost identical, but only the first two are correct:
 
-<!-- let array = [] -->
+<!-- let array = [1, 2, 3] -->
 
 ```js
-// WARNING: Only the first line is correct
+// WARNING: Only the first two examples are correct
 for (let i = 0; i < array.length; i++) {}
+for (let i = 0; i < array.length; ++i) {}
 for (let i = 1; i < array.length; i++) {}
 for (let i = 0; i <= array.length; i++) {}
-for (let i = 0; i < array.length; ++i) {}
 ```
 
-<!-- // Testing this would make the example much more verbose -->
+<!--
+expect($$1).toEqual([0, 1, 2])
+expect($$4).toEqual([0, 1, 2])
+expect($$2).toEqual([1, 2])
+expect($$3).toEqual([0, 1, 2, 3])
+-->
 
 Such errors are called [off-by-one errors](https://en.wikipedia.org/wiki/Off-by-one_error) because we’re either missing one array element or trying to access an element that’s just outside the array bounds.
 
@@ -115,9 +120,9 @@ for (let i = 0; i < characters.length; i++) {
 
 <!-- expect(kebabCharacters).toEqual(["bilbo-baggins", "gandalf", "gollum"]) -->
 
-I> The [`kebabCase()` method](https://lodash.com/docs#kebabCase) is from the Lodash library. We’ll use Lodash methods occasionally in this book, and we’ll always use the `_` namespace.
+I> The [`kebabCase()` method](https://lodash.com/docs#kebabCase) is from the Lodash library. We’ll use Lodash methods occasionally in this book, always using the `_` namespace.
 
-I> The _kebab-case_ is a popular naming convention where lowercase words are separated with a dash, for example, `chuck-norris`, or `bilbo-baggins`. It’s called kebab-case because it looks like several kebabs on a skewer. Other common conventions include _camelCase_, _PascalCase_, _snake_case_, and _SCREAMING_SNAKE_CASE_. I spell each name using the convention itself to make remembering them easier.
+I> The _kebab-case_ is a popular naming convention where lowercase words are separated with a dash, for example, `chuck-norris`, or `bilbo-baggins`. It’s called kebab-case because it looks like several kebabs on a skewer. Other common conventions include _camelCase_, _PascalCase_, _snake_case_, and _SCREAMING_SNAKE_CASE_. I spell each name in the book using the convention itself to make remembering them easier.
 
 Now, let’s use the `map()` array method instead of a `for` loop:
 
@@ -253,6 +258,8 @@ expect(testHost('burger.com', 0)).toBe(proxy)
 
 We don’t even need to nest loops here, but the data structure used to store rules makes it confusing. The nested arrays always have two items, so an object with two properties would be more appropriate here.
 
+The original function also had side effects: assignments to the `lastRule` variable outside the function, which made an already complex function harder to follow.
+
 Let’s have a look at another example of a nested loop:
 
 <!-- eslint-skip -->
@@ -281,7 +288,7 @@ function hasDiscount(customers) {
 ```
 
 <!--
-expect(hasDiscount({gandalf: {}})).toBe(false)
+expect(hasDiscount({gandalf: {ages: []}})).toBe(false)
 expect(hasDiscount({gandalf: {ages: [{customerCards: []}]}})).toBe(false)
 expect(hasDiscount({gandalf: {ages: [{customerCards: []}, {customerCards: ['DISCOUNT']}]}})).toBe(true)
 expect(hasDiscount({gandalf: {ages: [{customerCards: ['DISCOUNT']}]}})).toBe(true)
@@ -296,7 +303,7 @@ Let’s simplify it:
 ```js
 function hasDiscount(customers) {
   return Object.values(customers).some(customer => {
-    return customer.ages?.some(
+    return customer.ages.some(
       ageGroup => ageGroup.customerCards.length > 0
     );
   });
@@ -304,13 +311,15 @@ function hasDiscount(customers) {
 ```
 
 <!--
-expect(hasDiscount({gandalf: {}})).toBe(false)
+expect(hasDiscount({gandalf: {ages: []}})).toBe(false)
 expect(hasDiscount({gandalf: {ages: [{customerCards: []}]}})).toBe(false)
 expect(hasDiscount({gandalf: {ages: [{customerCards: []}, {customerCards: ['DISCOUNT']}]}})).toBe(true)
 expect(hasDiscount({gandalf: {ages: [{customerCards: ['DISCOUNT']}]}})).toBe(true)
 -->
 
 Not only the refactored code is three times shorter, but it’s also much clearer: are there any (some) customers with at least one customer card in any (some) age group?
+
+The refactored code assumes normalized data: every customer has an `ages` array (empty when there are none) and every age group has a `customerCards` array, so we can drop the defensive checks and streamline the code. We talk more about this in the [Avoid conditions](#no-conditions) chapter.
 
 ## Implied semantics of array methods
 
@@ -387,7 +396,7 @@ If the behavior of the original code is correct, then we don’t need to iterate
 <!-- const products = [{type: 'pizza'}, {type: 'coffee'}], expectedType = 'pizza' -->
 
 ```js
-const isExpectedType = products.at(-1).type === expectedType;
+const isExpectedType = products.at(-1)?.type === expectedType;
 ```
 
 <!-- expect(isExpectedType).toEqual(false) -->
@@ -507,7 +516,7 @@ The main benefits of `for…of` loops over the `forEach()` method are:
 - ability to exit early using `break` or `return`;
 - correct type narrowing in TypeScript (which doesn’t work properly when using a callback function in `forEach()`).
 
-T> The [unicorn/no-array-for-each](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-for-each.md) and [unicorn/no-for-loop](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-for-loop.md) linter rules automatically replace `forEach()` methods and `for` loops with `for…of` loops.
+T> The [unicorn/no-array-for-each](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-array-for-each.md) and [unicorn/no-for-loop](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-for-loop.md) linter rules automatically replace `forEach()` methods and `for` loops with `for…of` loops in some cases.
 
 ## Iterating over objects
 
@@ -527,9 +536,7 @@ const characters = {
 for (const race in characters) {
   // Iterate only over own object properties (skip properties
   // on the prototype chain)
-  if (
-    Object.prototype.hasOwnProperty.call(characters, race)
-  ) {
+  if (Object.hasOwn(characters, race)) {
     console.log(race, characters[race]);
   }
 }
@@ -583,7 +590,7 @@ const characters = {
 _.forEach(characters, (names, race) => {
   console.log(race, names);
 });
-// → { hobbits: ['bilbo-baggins'], dwarfs: ['fili', 'kili'] }
+// → { hobbits: ['Bilbo Baggins'], dwarfs: ['Fili', 'Kili'] }
 ```
 
 <!--
@@ -780,14 +787,14 @@ const props = {
 -->
 
 ```js
-const tableData = props.item?.details?.clients.flatMap(
-  client =>
+const tableData =
+  props.item?.details?.clients.flatMap(client =>
     client.errorConfigurations.map(config => ({
       errorMessage: config.error.message,
       errorLevel: config.error.level,
       usedIn: client.name
     }))
-);
+  ) ?? [];
 ```
 
 <!-- expect(tableData).toEqual([{ errorLevel: 2, errorMessage: 'nope', usedIn: 'Pizza' }]) -->

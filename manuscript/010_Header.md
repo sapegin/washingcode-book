@@ -2,19 +2,17 @@
 
 _For Dessi, the one and only programming dachshund._
 
-This book is everything I’ve learned about writing code since I retyped my first BASIC program from a book into a Soviet ZX Spectrum clone in the late 1990s. Of course, I’ve learned some other things since then, but this book focuses on the craft of programming — writing clean code.
+This book is everything I’ve learned about writing good code since I retyped my first BASIC program from a book into a Soviet ZX Spectrum clone in the late 1990s. Everything I’ve learned while working as a frontend developer for over two decades; everything I’ve learned by making my personal projects; everything I’ve learned by developing and maintaining my open source projects; everything I’ve learned by reviewing hundreds of pull requests…
 
-Everything I’ve learned while working as a frontend developer for over two decades. Everything I’ve learned by making my personal projects. Everything I’ve learned by developing and maintaining my open source projects. Everything I’ve learned by reviewing hundreds of pull requests…
+We, programmers, read code more often than we write it (and this is even more true in the age of AI-assisted coding!), so it makes more sense to optimize code for the ease of reading instead of the ease of writing. The practice of writing code that is easy to read is called _clean code_.
 
-We, programmers, read code more often than we write it, so it makes more sense to optimize code for the ease of reading instead of the ease of writing. The practice of writing code that is easy to read is called _clean code_.
-
-This book will be opinionated, but you don’t have to agree with everything I’m saying. That’s not the goal of the book — the goal is to show you one of the possible paths and inspire you to find your own. These techniques and patterns help me to write and review code every day, and I’ll be happy if you find some of them useful.
+This book will be opinionated, but you don’t have to agree with everything I’m saying. That’s not the goal of the book — the goal is to show you one of the possible paths and inspire you to find your own. These techniques and patterns help me to write and review code every day, and I hope you’ll find some of them useful.
 
 The book is probably most useful for intermediate developers. If you’re a beginner, you’ll likely have plenty of other things to think about, though you may still find the book useful. If you have decades of experience, you can probably write a similar book yourself (and if you do — let me know). Either way, I’d be happy to hear your feedback.
 
 While most readers will probably be frontend or full stack developers, there’s plenty of useful content for everyone, even if you don’t write JavaScript or other frontend languages.
 
-I’ve taken most of the examples from real projects, with only minor adaptations — mostly different names. Usually, I spend several hours every week reviewing other developers’ code, and that gives me enough experience to tell which patterns make the code more readable and which don’t.
+I’ve taken most of the examples from real projects, with only minor adaptations — mostly different names. Usually, I spend several hours every week reviewing other developers’ code and even more reviewing code written by AI, and that gives me enough experience to tell which patterns make the code more readable and which don’t.
 
 I’ll try to keep this book up-to-date as some kind of living document for myself and my poor memory. I’ll also try to update the examples with new JavaScript features as they become available.
 
@@ -34,7 +32,7 @@ In the [Avoid loops](#no-loops) chapter, we talk about iterating over collection
 
 In the [Avoid conditions](#no-conditions) chapter, we continue exploring the best practices for writing clean code: crafting good conditions and simplifying code by removing unnecessary conditions.
 
-In the [Avoid reassigning variables](#no-reassigning) chapter, we talk about improving code readability by making it easier to understand what variables are do and how they are used in the code.
+In the [Avoid reassigning variables](#no-reassigning) chapter, we talk about improving code readability by making it easier to understand what variables do and how they are used in the code.
 
 In the [Avoid mutation](#no-mutation) chapter, we continue the topic of working with variables and talk about mutation: why it hinders code readability and how we can avoid it.
 
@@ -46,7 +44,7 @@ In the [Naming is hard](#naming) chapter, we talk about how clear names make it 
 
 The next four chapters are a bit of a mix of architecture, heuristics, tips and tricks, and so on:
 
-In the [Divide and conquer, or merge and relax](#divide) chapter, we talk about splitting code into functions and modules, when the right time is to introduce an abstraction, and when it’s better to sleep on it.
+In the [Divide and conquer, or merge and relax](#divide) chapter, we talk about splitting code into functions and modules, when it’s the right time to introduce an abstraction, and when it’s better to sleep on it.
 
 In the [Don’t make me think](#no-thinking) chapter, we talk about all the different ways programmers like to write clever code, and why we should avoid clever code as much as possible.
 
@@ -66,13 +64,13 @@ In the last chapter, [Learn your code editor](#editing), we talk about various t
 
 I was debating whether to use JavaScript or TypeScript for the examples in the book. While JavaScript is simpler, TypeScript is more realistic. I’ve been using TypeScript almost exclusively since 2020. Previously, I used Flow for several years, which is another, now forgotten, implementation of types for JavaScript.
 
-However, many “bad” examples are originally written in JavaScript, and I’d either need to add types to them before refactoring or add them during the process. The latter would be more realistic, but I feel it would distract from a particular technique I’m showing. Most techniques in this book apply to both, JavaScript and TypeScript code, with only a few specific to TypeScript.
+However, many “bad” examples are originally written in JavaScript, and I’d either need to add types to them before refactoring or add them during the process. The latter would be more realistic, but I feel it would distract from a particular technique I’m showing. Most techniques in this book apply to both JavaScript and TypeScript code, with only a few specific to TypeScript.
 
 I mostly work with React these days, so you’ll see examples using React quite often. Occasionally, you’ll see CSS and HTML, as similar ideas can be applied there as well.
 
-I strive to keep the book up-to-date with the latest versions of JavaScript. This book uses ECMAScript 2024.
+I strive to keep the book up-to-date with the latest versions of JavaScript, and the refactored code uses ECMAScript 2025.
 
-I> ECMAScript is the JavaScript spec that defines its syntax and behavior. To learn about new JavaScript features, check out Dr. Axel Rauschmayer’s book, [Exploring JavaScript](https://exploringjs.com/js/).
+I> ECMAScript is the JavaScript spec that defines its syntax and behavior. To learn about new JavaScript features, check out Dr. Axel Rauschmayer’s book, [Exploring JavaScript](https://payhip.com/rauschma).
 
 The examples are formatted using Prettier with a maximum line length of 62 characters to avoid unnecessary wrapping in the PDF and print versions of the book. This makes code examples more readable, though a bit narrower than most developers are used to.
 
@@ -118,7 +116,7 @@ const kebabNames = names.map(name => _.kebabCase(name));
 
 <!-- expect(kebabNames).toEqual(['bilbo-baggins', 'gandalf', 'gollum']) -->
 
-W> In 2024 it’s still more efficient to import separate modules from Lodash. I use the `_` imports here mostly for convenience, but such imports may increase the bundle size.
+W> In 2026, it’s still more efficient to import separate modules from Lodash. I use the `_` imports here mostly for convenience, but such imports may increase the bundle size.
 
 T> We talk about third-party libraries and their trade-offs in the [Avoid not invented here syndrome](#no-nih) section of the _Other techniques_ chapter.
 
@@ -128,6 +126,6 @@ These folks helped me with the book in one way or another.
 
 <!-- cspell:disable -->
 
-Thanks to [Manuel Bieh](https://www.manuelbieh.de/en), [Inês Carvalho](https://ines.omg.lol), [Alexei Crecotun](https://crecotun.com), [Evan Davis](https://github.com/evandavis), [Dr. Margarita Diaz Cortes](https://drtaco.net), [Ohans Emmanuel](https://www.ohansemmanuel.com/), [Troy Giunipero](https://github.com/giuniperoo), [Anssi Hautamäki](https://github.com/kosminen), [Oleg Isonen](https://x.com/oleg008), [Darek Kay](https://darekkay.com/), Anita Kiss, [Giorgi Kotchlamazashvili](https://hertz.gg), [Andy Krings-Stern](https://github.com/ankri) [Veniamin Krol](https://vkrol.com), [Monica Lent](https://monicalent.com/), [Mihail Malostanidis](https://x.com/qm3ster), Diana Martinez, [Nick Plekhanov](https://nikkhan.com), [Jon Randy](https://dev.to/jonrandy), Rostislav U, [Dr. Axel Rauschmayer](https://dr-axel.de/), [Misha Reyzlin](https://mishareyzlin.com), [Dan Uhl](https://github.com/danieluhl), [Juho Vepsäläinen](https://survivejs.com/), [Michel Weststrate](https://michel.codes), [Mark Wiltshire](https://github.com/mwiltshire).
+Thanks to [Manuel Bieh](https://www.manuelbieh.de/en), [Inês Carvalho](https://ines.omg.lol), [Alexei Crecotun](https://crecotun.com), [Evan Davis](https://github.com/evandavis), [Dr. Margarita Diaz Cortes](https://drtaco.net), [Ohans Emmanuel](https://www.ohansemmanuel.com/), [Troy Giunipero](https://github.com/giuniperoo), [Anssi Hautamäki](https://github.com/kosminen), [Oleg Isonen](https://x.com/oleg008), [Darek Kay](https://darekkay.com/), Anita Kiss, [Giorgi Kotchlamazashvili](https://hertz.gg), [Andy Krings-Stern](https://github.com/ankri), [Veniamin Krol](https://vkrol.com), [Monica Lent](https://monicalent.com/), [Mihail Malostanidis](https://x.com/qm3ster), Diana Martinez, [Nick Plekhanov](https://nikkhan.com), [Jon Randy](https://dev.to/jonrandy), Rostislav U, [Dr. Axel Rauschmayer](https://dr-axel.de/), [Misha Reyzlin](https://mishareyzlin.com), [Dan Uhl](https://github.com/danieluhl), [Juho Vepsäläinen](https://survivejs.com/), [Michel Weststrate](https://michel.codes), [Mark Wiltshire](https://github.com/mwiltshire).
 
 <!-- cspell:enable -->
